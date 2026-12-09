@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="only light">
+<meta name="supported-color-schemes" content="light dark">
 <meta name="theme-color" content="#17352A">
 <title>분리수거 한 장으로 끝내기 | 한국 분리수거 가이드</title>
 <meta name="description" content="재질별 분리배출 방법, 배터리·형광등·약 같은 특수 폐기물, 파주시 공동주택 배출 일정을 한 장에 정리했습니다.">
@@ -18,10 +19,10 @@
 <script>
 (function(){var t;try{t=localStorage.getItem('theme')}catch(e){}
 if(t!=='dark'&&t!=='light'){t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'}
-document.documentElement.setAttribute('data-theme',t)})();
+document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=color-scheme]');if(m)m.content=(t==='dark'?'dark':'only light')})();
 </script>
 <style>
-:root{color-scheme:light;
+:root{color-scheme:only light;
 --bg:#F4F2EB;--ink:#1B231F;--card:#fff;--muted:#3E4943;
 --hero:#17352A;--herotxt:#F4F2EB;--herosub:#D8E6DD;--herolabel:#9FD8B4;--herocard:#F4F2EB;
 --finder:#17352A;--deep:#17352A;--onacc:#fff;--link:#14589A;--ok:#17703F;--no:#B71C1C;
@@ -343,7 +344,7 @@ function render(){
  D=build(dark);
  const {week,label,rules,mats,batt,haz,flow}=D;
  $('theme').setAttribute('aria-pressed',dark?'true':'false');
- var tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=dark?'#0F4B47':'#17352A';
+ var cs=document.querySelector('meta[name=color-scheme]');if(cs)cs.content=dark?'dark':'only light';var tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=dark?'#0F4B47':'#17352A';
  $('next').textContent=label;
  $('week').innerHTML=week.map(d=>'<div style="'+d.style+'"><div style="font-size:18px;font-weight:900">'+d.name+'</div><div style="font-size:12.5px;font-weight:700;margin-top:4px">'+d.l1+'</div><div style="font-size:12.5px;font-weight:700">'+d.l2+'</div><div style="font-size:12px;margin-top:6px;font-weight:700">'+d.today+'</div></div>').join('');
  $('rules').innerHTML=rules.map(r=>'<div class="card" style="border-radius:16px;padding:20px;border-top:6px solid var(--deep)"><div style="font-size:40px;font-weight:900;color:var(--deep);line-height:1">'+r.n+'</div><div style="font-size:22px;font-weight:900;margin:6px 0 4px">'+r.t+'</div><div style="color:var(--muted)">'+r.d+'</div></div>').join('');
