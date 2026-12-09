@@ -361,7 +361,7 @@ function search(v){
  $('none').hidden=!(q&&!r.length);
 }
 $('q').addEventListener('input',e=>search(e.target.value));
-$('chips').innerHTML=['건전지','보조배터리','형광등','약','우산','영수증','치킨뼈','피자박스'].map(t=>'<button class="chip" type="button">'+t+'</button>').join('');
+$('chips').innerHTML=['건전지','보조배터리','형광등','약','우산','영수증','치킨뼈','달걀껍데기','피자박스','컵라면','티백','식용유','부탄가스','깨진유리'].map(t=>'<button class="chip" type="button">'+t+'</button>').join('');
 $('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('q').value=b.textContent;search(b.textContent)});
 $('theme').addEventListener('click',()=>{const n=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}render()});
 render();
